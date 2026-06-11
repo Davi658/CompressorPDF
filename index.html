@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CompressPDF.io - 100% Secure Client-Side PDF Compressor</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236366f1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z'/></svg>" type="image/svg+xml">
+  <meta name="description" content="Compress your PDF files directly in your browser. No files uploaded to servers. 100% private, secure, and fast client-side PDF size reducer.">
+  
+  <!-- Tailwind CSS -->
+  <!-- Custom Styles -->
+  <script type="module" crossorigin src="/CompressorPDF/assets/main-BpxjLJaq.js"></script>
+  <link rel="stylesheet" crossorigin href="/CompressorPDF/assets/main-gJtjxywT.css">
+  <link rel="stylesheet" crossorigin href="/CompressorPDF/assets/style-BbEW-TyE.css">
+</head>
+<body class="antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Header -->
+  <header class="w-full border-b border-white/5 py-4 px-6 md:px-12 backdrop-blur-md sticky top-0 z-40 bg-slate-950/70">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <a href="#" class="flex items-center space-x-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-300">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+          </svg>
+        </div>
+        <span class="text-xl font-extrabold font-heading bg-gradient-to-r from-white via-slate-100 to-slate-400 bg-clip-text text-transparent" data-i18n="logo-text">CompressPDF</span>
+      </a>
+      
+      <nav class="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-300">
+        <a href="#how-it-works" class="hover:text-indigo-400 transition-colors" data-i18n="nav-how-it-works">How it works</a>
+        <a href="#privacy" class="hover:text-indigo-400 transition-colors" data-i18n="nav-privacy">Privacy First</a>
+        <a href="#tips" class="hover:text-indigo-400 transition-colors" data-i18n="nav-tips">Compression Tips</a>
+      </nav>
+      
+      <div class="flex items-center space-x-2 md:space-x-3">
+        <!-- Language Switcher -->
+        <div class="flex items-center p-0.5 rounded-lg bg-slate-900/60 border border-white/5 text-[10px] font-bold">
+          <button id="lang-btn-pt" class="px-2 py-1 rounded-md border border-transparent text-slate-400 hover:text-white transition-all cursor-pointer">PT</button>
+          <button id="lang-btn-en" class="px-2 py-1 rounded-md border border-transparent text-slate-400 hover:text-white transition-all cursor-pointer">EN</button>
+        </div>
+
+        <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+          <span class="w-1.5 h-1.5 mr-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span data-i18n="badge-client-side">100% Client-Side</span>
+        </span>
+        <!-- Hamburger Button (mobile only) -->
+        <button id="mobile-menu-btn" class="md:hidden flex flex-col justify-center items-center w-9 h-9 rounded-lg bg-slate-800/60 hover:bg-slate-700/80 border border-white/5 transition-all" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span class="hamburger-bar block w-4 h-0.5 bg-slate-300 rounded transition-all duration-300"></span>
+          <span class="hamburger-bar block w-4 h-0.5 bg-slate-300 rounded mt-1 transition-all duration-300"></span>
+          <span class="hamburger-bar block w-4 h-0.5 bg-slate-300 rounded mt-1 transition-all duration-300"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav" class="md:hidden overflow-hidden" style="max-height:0;transition:max-height 0.35s cubic-bezier(0.4,0,0.2,1);">
+      <nav class="flex flex-col space-y-1 py-3 px-2 border-t border-white/5">
+        <a href="#how-it-works" class="mobile-nav-link px-4 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all" data-i18n="nav-how-it-works">How it works</a>
+        <a href="#privacy" class="mobile-nav-link px-4 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all" data-i18n="nav-privacy">Privacy First</a>
+        <a href="#tips" class="mobile-nav-link px-4 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all" data-i18n="nav-tips">Compression Tips</a>
+        <div class="px-4 pt-2 pb-1">
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+            <span class="w-1.5 h-1.5 mr-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span data-i18n="badge-client-side">100% Client-Side</span>
+          </span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Top Leaderboard Ad Placeholder (728x90) -->
+  <div class="max-w-7xl mx-auto px-4 mt-6 flex justify-center">
+    <div class="ad-banner-placeholder w-[728px] h-[90px] hidden md:flex items-center justify-center rounded-xl overflow-hidden shadow-inner bg-slate-900/40">
+      <span class="ad-label" data-i18n="ad-label">Advertisement</span>
+      <div class="text-center">
+        <p class="text-xs font-bold text-slate-400" data-i18n="ad1-title">Supercharge Your PDF Workflows with Premium Cloud Tools</p>
+        <p class="text-[10px] text-slate-500 mt-1" data-i18n="ad1-subtitle">Faster Processing • Bulk Merging • Secure Backups</p>
+      </div>
+    </div>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 py-8 md:py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      
+      <!-- Compression Tool Card (Left / Main Panel) -->
+      <section class="lg:col-span-2 space-y-6">
+        <div class="glass-panel rounded-2xl p-6 md:p-8 shadow-2xl relative overflow-hidden">
+          
+          <!-- Section Title -->
+          <div class="mb-6">
+            <h1 class="text-2xl md:text-3xl font-extrabold text-white font-heading" data-i18n="main-title">Secure Batch PDF Compressor</h1>
+            <p class="text-slate-400 text-sm mt-2" data-i18n="main-subtitle">Compress multiple PDF files securely inside browser memory. Files are processed individually in sequence to prevent tabs from crashing.</p>
+          </div>
+
+          <!-- Drag and Drop Zone -->
+          <div id="drop-zone" class="drop-zone rounded-xl py-12 px-6 flex flex-col items-center justify-center text-center cursor-pointer pulse-glow-hover">
+            <input type="file" id="file-input" class="hidden" accept="application/pdf" multiple>
+            
+            <div class="w-16 h-16 rounded-full bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mb-4 text-indigo-400 shadow-inner">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1" data-i18n="drop-zone-title">Drag & drop your PDF file(s) here</h3>
+            <p class="text-slate-400 text-sm mb-4" data-i18n="drop-zone-subtitle">or click to browse your local files</p>
+            <button id="browse-btn" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white font-semibold text-sm rounded-lg shadow-lg hover:shadow-indigo-500/20 transition-all duration-200" data-i18n="browse-btn">
+              Browse Files
+            </button>
+            <p class="text-slate-500 text-xs mt-3" data-i18n="safeguard-note">Memory safeguard: files larger than 500MB will be skipped to protect system stability.</p>
+          </div>
+
+          <!-- File Loaded / Config Details (Initially Hidden) -->
+          <div id="file-details-section" class="hidden space-y-6">
+            
+            <!-- File Queue container -->
+            <div class="space-y-3">
+              <div class="flex justify-between items-center">
+                <label class="text-xs font-bold text-slate-300 uppercase tracking-wider block" data-i18n="queue-title">Uploaded Queue</label>
+                <button id="clear-queue-btn" class="text-xs text-rose-400 hover:text-rose-300 font-semibold px-2 py-1 rounded bg-rose-500/5 hover:bg-rose-500/10 transition-all" data-i18n="clear-queue-btn">
+                  Clear All
+                </button>
+              </div>
+              <div id="queue-container" class="max-h-64 overflow-y-auto space-y-2 pr-1 border border-white/5 rounded-xl bg-slate-900/20 p-2">
+                <!-- Rendered dynamically in app.js -->
+              </div>
+            </div>
+
+            <!-- Settings / Engines -->
+            <div class="space-y-4">
+              <label class="text-xs font-bold text-slate-300 uppercase tracking-wider block" data-i18n="method-title">Select Compression Method</label>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                
+                <!-- Smart Mode Card -->
+                <div id="mode-smart" class="border-2 border-indigo-500 bg-indigo-950/20 p-4 rounded-xl cursor-pointer hover:border-indigo-400 transition-all duration-200">
+                  <div class="flex justify-between items-start mb-2">
+                    <h5 class="text-white font-bold text-sm" data-i18n="smart-title">Smart Compress</h5>
+                    <span class="px-2 py-0.5 text-[10px] font-bold bg-indigo-500/20 text-indigo-300 rounded-md" data-i18n="smart-badge">Recommended</span>
+                  </div>
+                  <p class="text-xs text-slate-400 leading-relaxed" data-i18n="smart-desc">Preserves vectors, layouts, metadata, and fonts. Selectable text remains active.</p>
+                </div>
+
+                <!-- Max Mode Card -->
+                <div id="mode-max" class="border border-slate-800 p-4 rounded-xl cursor-pointer hover:border-slate-700 transition-all duration-200">
+                  <div class="flex justify-between items-start mb-2">
+                    <h5 class="text-white font-bold text-sm" data-i18n="max-title">Max Compress (Rasterize)</h5>
+                    <span class="px-2 py-0.5 text-[10px] font-bold bg-violet-500/20 text-violet-300 rounded-md" data-i18n="max-badge">Extreme</span>
+                  </div>
+                  <p class="text-xs text-slate-400 leading-relaxed" data-i18n="max-desc">Converts pages to flattened JPEG frames. Drastically reduces complex files.</p>
+                </div>
+              </div>
+              
+              <!-- Info description -->
+              <p id="mode-description" class="text-xs text-slate-500 leading-relaxed bg-slate-950/40 p-3 rounded-lg border border-white/5" data-i18n="smart-desc">
+                Recommended. Optimizes PDF stream metadata structure and compresses internal images. Retains selectable text, original layouts, fonts, and vector paths.
+              </p>
+            </div>
+
+            <!-- Tuning Parameters -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-900/30 p-4 rounded-xl border border-white/5">
+              
+              <!-- Quality Slider -->
+              <div class="space-y-2">
+                <div class="flex justify-between text-xs font-bold">
+                  <label for="quality-slider" class="text-slate-300 uppercase tracking-wider" data-i18n="quality-label">Image Quality</label>
+                  <span id="quality-value" class="text-indigo-400">60%</span>
+                </div>
+                <input type="range" id="quality-slider" min="10" max="100" value="60" class="w-full">
+                <span class="text-[10px] text-slate-500 block leading-tight" data-i18n="quality-note">Controls JPEG re-compression quality factor. Lower quality yields smaller files.</span>
+              </div>
+
+              <!-- Resolution Scale Slider -->
+              <div id="scale-container" class="space-y-2">
+                <div class="flex justify-between text-xs font-bold">
+                  <label for="scale-slider" class="text-slate-300 uppercase tracking-wider" data-i18n="scale-label">Resolution Scaling</label>
+                  <span id="scale-value" class="text-indigo-400">70%</span>
+                </div>
+                <input type="range" id="scale-slider" min="30" max="100" value="70" class="w-full">
+                <span class="text-[10px] text-slate-500 block leading-tight" data-i18n="scale-note">Downscales pixel width & height of images inside the document.</span>
+              </div>
+            </div>
+
+            <!-- Action Button -->
+            <button id="compress-btn" class="w-full py-4 rounded-xl font-extrabold text-white text-base bg-gradient-to-r from-indigo-500 to-violet-600 hover:from-indigo-600 hover:to-violet-700 shadow-xl hover:shadow-indigo-500/20 active:scale-[0.98] transition-all duration-200 block text-center" data-i18n="compress-btn">
+              Compress Queue Files
+            </button>
+          </div>
+
+          <!-- Progress Panel (Initially Hidden) -->
+          <div id="progress-section" class="hidden mt-6 pt-6 border-t border-white/5 space-y-4">
+            <div class="flex justify-between text-sm font-semibold">
+              <span id="progress-text" class="text-slate-300" data-i18n="progress-loading">Compressing document images...</span>
+              <span id="progress-percent" class="text-indigo-400">0%</span>
+            </div>
+            <div class="w-full h-3 bg-slate-950 rounded-full overflow-hidden p-0.5 border border-white/5 shadow-inner">
+              <div id="progress-bar" class="h-full w-[0%] bg-gradient-to-r from-indigo-500 via-violet-500 to-emerald-500 rounded-full transition-all duration-300 relative shadow-glow">
+                <div class="absolute inset-0 bg-white/20 animate-[pulse_1.5s_infinite]"></div>
+              </div>
+            </div>
+            <p class="text-[10px] text-slate-500 text-center" data-i18n="progress-note">Batch processing works sequentially to protect your browser's memory threads.</p>
+          </div>
+
+        </div>
+
+        <!-- Compression Results Card (Initially Hidden) -->
+        <div id="results-section" class="hidden glass-panel rounded-2xl p-6 md:p-8 shadow-2xl relative border-emerald-500/20 bg-slate-900/40 space-y-6">
+          <div class="absolute -top-3 -right-3 w-16 h-16 pointer-events-none overflow-hidden flex items-center justify-center">
+            <div class="w-32 h-8 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold uppercase tracking-widest rotate-45 flex items-center justify-center shadow-lg" data-i18n="results-badge">
+              Success
+            </div>
+          </div>
+
+          <h3 class="text-xl font-bold text-white font-heading flex items-center">
+            <svg class="w-6 h-6 text-emerald-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span data-i18n="results-complete-title">Files Batch Compression Complete!</span>
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+            
+            <div class="md:col-span-2 grid grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-slate-950/40 border border-white/5 shadow-inner">
+                <span class="text-xs text-slate-400 block mb-1" data-i18n="total-orig-label">Total Original Size</span>
+                <span id="total-orig-size" class="text-xl font-extrabold text-white">0.00 MB</span>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-950/40 border border-white/5 shadow-inner">
+                <span class="text-xs text-slate-400 block mb-1" data-i18n="total-comp-label">Total Compressed Size</span>
+                <span id="total-comp-size" class="text-xl font-extrabold text-emerald-400">0.00 MB</span>
+              </div>
+            </div>
+
+            <!-- Circular Gauge Visualization -->
+            <div class="flex flex-col items-center justify-center">
+              <div class="relative w-24 h-24 flex items-center justify-center">
+                <svg class="w-full h-full transform -rotate-90">
+                  <circle cx="48" cy="48" r="40" stroke="rgba(255,255,255,0.05)" stroke-width="8" fill="transparent"/>
+                  <circle id="savings-gauge" cx="48" cy="48" r="40" stroke="#10b981" stroke-width="8" fill="transparent" 
+                    stroke-dasharray="251" stroke-dashoffset="251" stroke-linecap="round" class="transition-all duration-1000 ease-out glow-emerald"/>
+                </svg>
+                <div class="absolute inset-0 flex items-center justify-center flex-col">
+                  <span id="saved-percent" class="text-xs font-bold text-white text-center leading-tight">Reduced by 0%</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Processed list view -->
+          <div class="space-y-3 pt-4 border-t border-white/5">
+            <label class="text-xs font-bold text-slate-300 uppercase tracking-wider block" data-i18n="results-list-label">Processed Files List</label>
+            <div id="processed-list-container" class="space-y-3 max-h-72 overflow-y-auto pr-1">
+              <!-- Rendered dynamically in app.js -->
+            </div>
+          </div>
+
+          <!-- Bulk Operations Block -->
+          <div class="pt-6 border-t border-white/5">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              
+              <!-- Download Merged -->
+              <button id="download-merged-btn" class="py-4 rounded-xl font-extrabold text-white text-sm bg-gradient-to-r from-indigo-500 to-indigo-600 hover:from-indigo-600 hover:to-indigo-700 shadow-xl hover:shadow-indigo-500/20 active:scale-[0.98] transition-all duration-200 flex items-center justify-center" data-i18n="download-merged-btn">
+                Download Merged PDF
+              </button>
+
+              <!-- Download All Individually -->
+              <button id="download-all-btn" class="py-4 rounded-xl font-extrabold text-white text-sm bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 shadow-xl hover:shadow-emerald-500/20 active:scale-[0.98] transition-all duration-200 flex items-center justify-center" data-i18n="download-all-btn">
+                Download All (Separate Files)
+              </button>
+
+            </div>
+            <div class="mt-4 flex justify-center">
+              <button id="compress-another-btn" class="text-xs text-slate-400 hover:text-slate-300 font-semibold underline transition-colors" data-i18n="compress-another-btn">
+                Compress More Files
+              </button>
+            </div>
+            <p class="text-[10px] text-slate-500 text-center mt-3" data-i18n="results-note">All processing and packaging runs 100% locally using client-side buffers.</p>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- Sidebar Area (Right Panel - Ads & Tips) -->
+      <aside class="space-y-6">
+        
+        <!-- Rectangle Ad Placeholder (300x250) -->
+        <div class="ad-banner-placeholder w-full h-[250px] flex items-center justify-center rounded-2xl overflow-hidden shadow-2xl bg-slate-900/40">
+          <span class="ad-label" data-i18n="ad-label">Advertisement</span>
+          <div class="text-center p-6">
+            <h4 class="text-sm font-extrabold text-white" data-i18n="ad2-title">Advanced PDF Editing Suite</h4>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed" data-i18n="ad2-desc">Unlock complete control over your PDF forms, signatures, page splits, and multi-format converters today.</p>
+            <button class="mt-4 px-4 py-2 bg-indigo-600/35 hover:bg-indigo-600/50 text-xs font-bold text-white rounded-lg border border-indigo-500/35 transition-all" data-i18n="ad2-btn">
+              Try Pro Features
+            </button>
+          </div>
+        </div>
+
+        <!-- Privacy Badge Info -->
+        <div class="glass-panel rounded-2xl p-6 shadow-xl space-y-4">
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider flex items-center border-b border-white/5 pb-2.5">
+            <svg class="w-4 h-4 text-emerald-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+            </svg>
+            <span data-i18n="privacy-badge-title">100% Privacy Guarantee</span>
+          </h4>
+          <p class="text-xs text-slate-400 leading-relaxed" data-i18n="privacy-badge-desc">
+            Unlike other PDF compressors that upload your files to remote cloud servers, our application executes the compression **100% locally in your browser memory**.
+          </p>
+          <ul class="text-[11px] text-slate-400 space-y-2 pt-1">
+            <li class="flex items-center">
+              <span class="w-1 h-1 bg-emerald-400 rounded-full mr-2"></span>
+              <span data-i18n="privacy-badge-li1">No file transfer across networks</span>
+            </li>
+            <li class="flex items-center">
+              <span class="w-1 h-1 bg-emerald-400 rounded-full mr-2"></span>
+              <span data-i18n="privacy-badge-li2">Compliant with GDPR, HIPAA, and corporate safety policies</span>
+            </li>
+            <li class="flex items-center">
+              <span class="w-1 h-1 bg-emerald-400 rounded-full mr-2"></span>
+              <span data-i18n="privacy-badge-li3">Works completely offline after loading the page</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Sidebar Ad Placeholder 2 -->
+        <div class="ad-banner-placeholder w-full h-[150px] flex items-center justify-center rounded-2xl overflow-hidden bg-slate-900/40">
+          <span class="ad-label" data-i18n="ad-label">Advertisement</span>
+          <div class="text-center px-4">
+            <p class="text-xs font-bold text-indigo-300" data-i18n="ad3-title">Need to convert PDF to Word?</p>
+            <p class="text-[10px] text-slate-500 mt-1 leading-normal" data-i18n="ad3-desc">Fast, formatted, and zero layout errors.</p>
+            <span class="inline-block mt-3 px-3 py-1 bg-slate-800 text-[9px] font-bold text-white rounded" data-i18n="ad3-badge">Sponsored</span>
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" aria-live="polite" class="fixed bottom-6 right-6 z-[60] flex flex-col items-end space-y-3 pointer-events-none"></div>
+
+  <!-- Interstitial Ad Modal (Countdown) -->
+  <div id="interstitial-modal" class="fixed inset-0 z-50 items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4" style="display:none;">
+    <div class="glass-panel w-full max-w-md rounded-2xl p-6 shadow-2xl relative border-indigo-500/20 text-center space-y-6">
+      
+      <div class="space-y-2">
+        <h3 class="text-lg font-bold text-white font-heading" data-i18n="modal-title">Generating Secure Download Link...</h3>
+        <p class="text-xs text-slate-400" data-i18n="modal-subtitle">Please wait while we wrap and sign your compressed files.</p>
+      </div>
+
+      <!-- Spinner / Countdown visual -->
+      <div class="relative w-20 h-20 mx-auto flex items-center justify-center">
+        <div class="absolute inset-0 rounded-full border-4 border-slate-800"></div>
+        <div class="absolute inset-0 rounded-full border-4 border-t-indigo-500 animate-spin"></div>
+        <span id="countdown-timer" class="text-2xl font-black text-white">3</span>
+      </div>
+
+      <!-- Simulated Ad Container -->
+      <div class="p-4 rounded-xl border border-white/5 bg-slate-900/50 text-left space-y-3 relative overflow-hidden">
+        <span class="text-[9px] font-bold uppercase tracking-wider text-slate-500 bg-white/5 px-2 py-0.5 rounded" data-i18n="modal-ad-badge">Sponsored Ad</span>
+        <div class="flex items-start space-x-3">
+          <div class="w-10 h-10 rounded-lg bg-gradient-to-tr from-emerald-500 to-indigo-500 flex-shrink-0 flex items-center justify-center text-white font-extrabold text-sm">
+            C
+          </div>
+          <div>
+            <h4 class="text-xs font-bold text-white" data-i18n="modal-ad-title">CoreBackup Cloud Solutions</h4>
+            <p class="text-[11px] text-slate-400 mt-0.5 leading-normal" data-i18n="modal-ad-desc">Get 10TB of encrypted decentralized cloud storage for just $4.99/mo. Instant syncing and maximum security protocols.</p>
+          </div>
+        </div>
+        <a href="#" target="_blank" class="block text-center py-2 bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-400 text-xs font-bold rounded-lg border border-indigo-500/30 transition-all" data-i18n="modal-ad-btn">
+          Learn More & Sign Up
+        </a>
+      </div>
+
+      <!-- Close ad button -->
+      <button id="close-ad-btn" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 rounded-lg border border-white/5 transition-colors" style="display:none;" data-i18n="modal-close-btn">
+        Skip Ad &amp; Close
+      </button>
+
+    </div>
+  </div>
+
+  <!-- SEO & Content Architecture Section -->
+  <section class="border-t border-white/5 bg-slate-950/40 py-16 px-6 md:px-12 mt-16">
+    <div class="max-w-4xl mx-auto space-y-12">
+      
+      <!-- Article Header -->
+      <header class="text-center space-y-4">
+        <h2 id="how-it-works" class="text-3xl font-extrabold font-heading text-white bg-gradient-to-r from-white via-slate-100 to-slate-400 bg-clip-text text-transparent" data-i18n="art-section-title">Inside Client-Side PDF Compression</h2>
+        <p class="text-slate-400 text-sm max-w-xl mx-auto" data-i18n="art-section-subtitle">Learn how we reduce PDF sizes entirely in your browser window, keeping your sensitive documentation safe.</p>
+      </header>
+
+      <!-- Main Article 1 -->
+      <article class="space-y-4">
+        <h2 class="text-xl md:text-2xl font-bold font-heading text-white" data-i18n="art1-title">How to Compress PDFs Online: A Step-by-Step Guide</h2>
+        <p class="text-slate-400 text-sm leading-relaxed" data-i18n="art1-desc">
+          Reducing the size of PDF documents online shouldn't require exposing your files to third-party databases. With our browser-native client-side engine, compressing files takes only a few simple steps:
+        </p>
+        <ol class="list-decimal list-inside space-y-2 text-sm text-slate-400 pl-2">
+          <li><strong data-i18n="art1-li1-bold">Upload Documents:</strong><span data-i18n="art1-li1-text"> Drag and drop your PDF file(s) into the designated upload container or browse local folders to select multiple files at once.</span></li>
+          <li><strong data-i18n="art1-li2-bold">Configure Settings:</strong><span data-i18n="art1-li2-text"> Adjust parameters like image quality and resolution scaling to control the compression ratio.</span></li>
+          <li><strong data-i18n="art1-li3-bold">Choose Compression Mode:</strong><span data-i18n="art1-li3-text"> Select "Smart Compress" to optimize image resolution and metadata without stripping text layer structures, or select "Max Compress" to rasterize the entire document for maximum savings.</span></li>
+          <li><strong data-i18n="art1-li4-bold">Wait for Queue Processing:</strong><span data-i18n="art1-li4-text"> Files are processed one-by-one in sequence. This prevents tab lockouts and makes the engine highly reliable for multiple uploads.</span></li>
+          <li><strong data-i18n="art1-li5-bold">Download Options:</strong><span data-i18n="art1-li5-text"> Choose to download each compressed PDF individually, trigger sequential downloads of all files, or package all pages into a single merged PDF document.</span></li>
+        </ol>
+      </article>
+
+      <!-- Main Article 2 -->
+      <article id="privacy" class="space-y-4">
+        <h2 class="text-xl md:text-2xl font-bold font-heading text-white" data-i18n="art2-title">Why Use Client-Side (In-Browser) Compression for Privacy?</h2>
+        <p class="text-slate-400 text-sm leading-relaxed" data-i18n="art2-p1">
+          Corporate documents, medical records, invoices, and legal contracts frequently contain highly sensitive personally identifiable information (PII). When you upload documents to standard cloud converters, they are transmitted to remote servers, decoded, processed, and cached on external infrastructure. This introduces severe compliance failures (such as GDPR, HIPAA, and SOC2).
+        </p>
+        <p class="text-slate-400 text-sm leading-relaxed" data-i18n="art2-p2">
+          Our app works 100% on the client side. By leveraging WebAssembly and low-level JavaScript API compilers (via `pdf-lib` and `pdfjs-dist`), the binary structure of your PDF is parsed, downscaled, re-compressed, and rebuilt entirely inside your browser's sandboxed virtual memory. There are no server connections, no file logs, and no API vulnerabilities. If you disconnect from the internet, the compressor will still function flawlessly.
+        </p>
+      </article>
+
+      <!-- Main Article 3 -->
+      <article id="tips" class="space-y-4">
+        <h2 class="text-xl md:text-2xl font-bold font-heading text-white" data-i18n="art3-title">Tips for Reducing PDF File Sizes Effectively</h2>
+        <p class="text-slate-400 text-sm leading-relaxed" data-i18n="art3-desc">If you want to achieve maximum file size reductions, keep these document layout optimization best practices in mind:</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+          <div class="p-5 rounded-xl border border-white/5 bg-slate-900/25">
+            <h3 class="text-sm font-bold text-white font-heading mb-2" data-i18n="art3-card1-title">1. Downscale Embedded Images</h3>
+            <p class="text-xs text-slate-400 leading-relaxed" data-i18n="art3-card1-desc">
+              Scaling image coordinates down to 150 DPI provides a massive size reduction while keeping visual elements crisp on desktop screens.
+            </p>
+          </div>
+          <div class="p-5 rounded-xl border border-white/5 bg-slate-900/25">
+            <h3 class="text-sm font-bold text-white font-heading mb-2" data-i18n="art3-card2-title">2. Adjust JPEG Compression Factors</h3>
+            <p class="text-xs text-slate-400 leading-relaxed" data-i18n="art3-card2-desc">
+              Standard photos are often saved at 95% quality. Reducing this to 50% or 60% quality results in substantial file savings while remaining virtually identical to the human eye on screen.
+            </p>
+          </div>
+          <div class="p-5 rounded-xl border border-white/5 bg-slate-900/25">
+            <h3 class="text-sm font-bold text-white font-heading mb-2" data-i18n="art3-card3-title">3. Remove Metadata and Object Streams</h3>
+            <p class="text-xs text-slate-400 leading-relaxed" data-i18n="art3-card3-desc">
+              PDF files contain extensive structural metadata, thumbnail streams, font descriptors, and revision histories. Compressing object streams packages these elements cleanly, reducing structural weight.
+            </p>
+          </div>
+          <div class="p-5 rounded-xl border border-white/5 bg-slate-900/25">
+            <h3 class="text-sm font-bold text-white font-heading mb-2" data-i18n="art3-card4-title">4. Flatten Vector Arrays</h3>
+            <p class="text-xs text-slate-400 leading-relaxed" data-i18n="art3-card4-desc">
+              Drawings with thousands of tiny vectors can overwhelm PDF renderers and increase size. Converting complex vectors to high-quality images (rasterizing) reduces file size and speeds up document loading times.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- FAQ Section -->
+      <article class="space-y-6">
+        <h2 class="text-xl md:text-2xl font-bold font-heading text-white" data-i18n="faq-title">Frequently Asked Questions</h2>
+        <div class="space-y-4">
+          <div class="border-b border-white/5 pb-4">
+            <h3 class="text-sm font-bold text-white font-heading mb-1.5" data-i18n="faq-q1">Is my data secure?</h3>
+            <p class="text-xs text-slate-400 leading-relaxed" data-i18n="faq-a1">
+              Absolutely. Our tool processes files inside your browser, meaning no data is uploaded to any backend database.
+            </p>
+          </div>
+          <div class="border-b border-white/5 pb-4">
+            <h3 class="text-sm font-bold text-white font-heading mb-1.5" data-i18n="faq-q2">What is the difference between Smart and Max modes?</h3>
+            <p class="text-xs text-slate-400 leading-relaxed" data-i18n="faq-a2">
+              Smart mode optimizes internal structural elements and images while maintaining selectable text. Max mode rasterizes the entire page as a JPEG, which is ideal for reducing the size of highly graphical or scanned files.
+            </p>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-white font-heading mb-1.5" data-i18n="faq-q3">Does the compressor work offline?</h3>
+            <p class="text-xs text-slate-400 leading-relaxed" data-i18n="faq-a3">
+              Yes. Once the page is loaded, all operations run offline since they do not require network APIs or backend processing.
+            </p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="w-full border-t border-white/5 py-8 text-center text-xs text-slate-500 bg-slate-950">
+    <p data-i18n="footer-text1">© 2026 CompressPDF.io. All rights reserved. 100% Client-Side PDF File Optimization.</p>
+    <p class="mt-2 text-slate-600" data-i18n="footer-text2">Built using modern WebAssembly, Canvas, and HTML5 stream structures.</p>
+  </footer>
+
+  <!-- App Main Scripts -->
+</body>
+</html>
